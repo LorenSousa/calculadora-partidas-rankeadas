@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Partidas Rankeadas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            border-bottom: 3px solid #764ba2;
+            padding-bottom: 10px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 10px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        .resultado {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 8px solid #764ba2;
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.6;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            word-wrap: break-word;
+        }
+        .destaque {
+            font-weight: bold;
+            color: #764ba2;
+            font-size: 22px;
+        }
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+        footer a {
+            color: #764ba2;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Partidas Rankeadas</h1>
+        
+        <div class="input-group">
+            <label for="vitorias">Vitórias:</label>
+            <input type="number" id="vitorias" min="0" value="0" placeholder="Digite o número de vitórias">
+        </div>
+        
+        <div class="input-group">
+            <label for="derrotas">Derrotas:</label>
+            <input type="number" id="derrotas" min="0" value="0" placeholder="Digite o número de derrotas">
+        </div>
+        
+        <button onclick="calcular()">Calcular Nível</button>
+        
+        <div class="resultado" id="resultado">
+            Preencha os dados e clique em calcular
+        </div>
+        
+        <footer>
+            Desafio DIO - Criado por <a href="#" target="_blank">NyxByte401</a>
+        </footer>
+    </div>
+
+    <script>
+        function calcularNivel(vitorias, derrotas) {
+            // Calcula o saldo de vitórias
+            const saldoVitorias = vitorias - derrotas;
+            
+            // Determina o nível com base na quantidade de vitórias
+            let nivel;
+            if (vitorias < 10) {
+                nivel = "Ferro";
+            } else if (vitorias >= 10 && vitorias <= 20) {
+                nivel = "Bronze";
+            } else if (vitorias >= 21 && vitorias <= 50) {
+                nivel = "Prata";
+            } else if (vitorias >= 51 && vitorias <= 80) {
+                nivel = "Ouro";
+            } else if (vitorias >= 81 && vitorias <= 90) {
+                nivel = "Diamante";
+            } else if (vitorias >= 91 && vitorias <= 100) {
+                nivel = "Lendário";
+            } else if (vitorias >= 101) {
+                nivel = "Imortal";
+            } else {
+                nivel = "Indefinido";
+            }
+            
+            return { saldoVitorias, nivel };
+        }
+
+        function calcular() {
+            // Obtém os valores dos inputs
+            const vitoriasInput = document.getElementById('vitorias').value;
+            const derrotasInput = document.getElementById('derrotas').value;
+            
+            // Converte para números inteiros, tratando valores vazios
+            const vitorias = parseInt(vitoriasInput) || 0;
+            const derrotas = parseInt(derrotasInput) || 0;
+            
+            // Validação básica
+            if (vitorias < 0 || derrotas < 0) {
+                document.getElementById('resultado').innerHTML = '❌ Por favor, insira valores não negativos.';
+                return;
+            }
+            
+            // Chama a função de cálculo
+            const resultado = calcularNivel(vitorias, derrotas);
+            
+            // Formata a mensagem com destaque
+            const mensagem = `O Herói tem de saldo de <span class="destaque">${resultado.saldoVitorias}</span> está no nível de <span class="destaque">${resultado.nivel}</span>`;
+            
+            // Exibe o resultado na div
+            document.getElementById('resultado').innerHTML = mensagem;
+        }
+
+        // Permite calcular ao pressionar Enter nos campos
+        document.getElementById('vitorias').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calcular();
+        });
+        document.getElementById('derrotas').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') calcular();
+        });
+    </script>
+</body>
+</html>
